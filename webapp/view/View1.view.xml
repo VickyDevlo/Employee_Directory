@@ -1,0 +1,130 @@
+<mvc:View
+    controllerName="com.employeedirectory.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>Title}"
+    >
+        <content>
+            <Table
+                id="empTable"
+                items="{/Employees}"
+                alternateRowColors="true"
+                growing="true"
+                growingScrollToLoad="true"
+                growingThreshold="10"
+                sticky="ColumnHeaders,HeaderToolbar"
+                class="sapUiResponsiveMargin"
+                width="auto"
+            >
+                <headerToolbar>
+                    <OverflowToolbar id="overFlowTb">
+                        <Button
+                            id="openDialogBtn"
+                            icon="sap-icon://add"
+                            text="{i18n>addBtnText}"
+                            type="Emphasized"
+                            press=".onOpenAddDialog"
+                        />
+                        <ToolbarSpacer id="tbs1" />
+                        <SearchField
+                            id="searchItem"
+                            search="onSearch"
+                            width="40%"
+                            placeholder="{i18n>placeholderText}"
+                        />
+                    </OverflowToolbar>
+                </headerToolbar>
+
+                <columns>
+                    <!-- ID: Hidden on Phones, shown on Tablets/Desktop -->
+                    <Column
+                        id="col1"
+                        minScreenWidth="Tablet"
+                        demandPopin="true"
+                    >
+                        <Text
+                            id="colTxt1"
+                            text="{i18n>empId}"
+                        />
+                    </Column>
+
+                    <!-- Full Name: Always visible (High Importance) -->
+                    <Column
+                        id="col2"
+                        importance="High"
+                    >
+                        <Text
+                            id="colTxt2"
+                            text="{i18n>empFullName}"
+                        />
+                    </Column>
+
+                    <!-- Title: Hidden on small screens, shown as popin -->
+                    <Column
+                        id="col3"
+                        minScreenWidth="Small"
+                        demandPopin="true"
+                    >
+                        <Text
+                            id="colTxt3"
+                            text="{i18n>empDesignation}"
+                        />
+                    </Column>
+
+                    <Column
+                        id="col4"
+                        hAlign="End"
+                    >
+                        <Text
+                            id="colTxt4"
+                            text="{i18n>action}"
+                        />
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem
+                        id="colLst"
+                        vAlign="Middle"
+                    >
+                        <cells>
+                            <Text
+                                id="empId"
+                                text="{EmployeeID}"
+                            />
+                            <Text
+                                id="empFullName"
+                                text="{FirstName} {LastName}"
+                            />
+                            <Text
+                                id="empDesignation"
+                                text="{Designation}"
+                            />
+                            <HBox
+                                id="hBox1"
+                                justifyContent="End"
+                            >
+                                <Button
+                                    id="editBtn"
+                                    icon="sap-icon://edit"
+                                    type="Transparent"
+                                    press="onEdit"
+                                />
+                                <Button
+                                    id="deleteBtn"
+                                    icon="sap-icon://delete"
+                                    type="Reject"
+                                    press="onDelete"
+                                    class="sapUiTinyMarginBegin"
+                                />
+                            </HBox>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>
